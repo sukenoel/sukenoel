@@ -1,4 +1,4 @@
-# sukem
+# sukenoel
 
 Web エンジニア / AI エンジニアです。Ruby on Rails・Django で実務2年。
 Web アプリケーションの要件定義から設計・開発・運用までを担当し、Claude などの生成 AI を業務やアプリケーションに組み込んでいます。
