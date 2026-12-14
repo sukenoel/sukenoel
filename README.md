@@ -35,7 +35,7 @@ AWS 認定資格の取得に向けて、ハンズオン中心で体系的に学�
 | --- | --- |
 | 言語 | Ruby / TypeScript / Python |
 | バックエンド | Ruby on Rails, RSpec |
-| クラウド | AWS（学習中）, Cloudflare (Workers / D1 / R2), Supabase |
+| クラウド | AWS（学習中）, Cloudflare (Workers / Workers AI / D1 / R2 / Queues / Durable Objects), Supabase |
 | フロントエンド | Astro |
 | その他 | Git / GitHub Actions, Docker, Google Apps Script |
 
@@ -44,7 +44,8 @@ AWS 認定資格の取得に向けて、ハンズオン中心で体系的に学�
 身のまわりの定型作業を自動化するツールと、Web サイトを個人でつくって運用しています。
 
 - **自動化** — LINE Messaging API / Python / Google Apps Script で、料金明細の取得・空き枠監視・レポート生成などを定期実行の形で運用中
-- **Web サイト制作** — Astro + Cloudflare で [ouen-hp.jp](https://ouen-hp.jp/) ほか計4サイトを公開・運用。本番反映前に Lighthouse とビジュアル回帰テストを自動で通す仕組みを整備し、案件をまたいで同じ品質基準で回しています
+- **民泊ホスト向けの返信案サービス** — Airbnb の通知メールから、物件情報と FAQ に基づく返信案を LINE に届ける仕組みを、Gmail Push / Pub/Sub / Cloudflare Workers AI で構築し、知人の物件で本番運用中。送信の判断は人に残す設計です（[stay-inbox](https://github.com/YusukeMukaiyama/stay-inbox)）
+- **Web サイト制作** — Astro + Cloudflare で [ouen-hp.jp](https://ouen-hp.jp/) ほか複数のサイトを公開・運用。本番反映前に Lighthouse とビジュアル回帰テストを自動で通す仕組みを整備し、案件をまたいで同じ品質基準で回しています
 
 ## お問い合わせ
 
