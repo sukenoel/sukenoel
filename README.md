@@ -1,62 +1,60 @@
 # Yusuke Mukaiyama
 
-Ruby / Rails のバックエンドエンジニアです。
-課題の整理から設計・テスト・本番運用まで、自分で持って最後まで回します。
+Web エンジニア / AI エンジニアです。Ruby on Rails・Django で実務2年。
+Web アプリケーションの要件定義から設計・開発・運用までを担当し、Claude などの生成 AI を業務やアプリケーションに組み込んでいます。
 
-「動けばいい」で止めず、**壊れたときにどうなるか**まで決めてから出すのが信条です。
+## できること
 
----
-
-## 一緒に働くと、こんな人です
-
-- **本番で使われるところまで持っていく** — 作って終わりにせず、実際の利用者がいる状態で運用し、出てきた課題を直し続けます。
-- **事故を起こさない側に倒す** — 判断に迷う処理は、自動で進めずに人の確認へ回す設計にします。危ない操作は既定でオフにし、条件がすべて揃ったときだけ開けます。
-- **テストと CI で品質を説明する** — 「たぶん大丈夫」ではなく、テストの件数と CI の結果で示します。遅い CI は並列化して待ち時間を削ります。
-- **使う人の業務から考える** — 技術者ではないお店の方や民泊ホストと直接話し、困りごとを仕様に落としてきました。
-- **AI を道具として使いこなす** — Claude Code や Codex で開発を速めつつ、手順書とテストの関門で品質を一定に保ちます。
+- **Web アプリケーション開発** — 要求・要件定義 → 設計 → 開発 → 運用まで一貫して担当
+- **LLM アプリケーション開発** — 生成 AI を組み込んだ Web アプリケーションの設計・開発・運用
+- **業務への AI 導入・内製化支援** — 生成 AI の活用設計から、社内の方が Claude Code や Codex を自分たちで使いこなせるまでの伴走
+- **業務の自動化** — Web サイトの更新検知・通知、定型作業の自動化
 
 ## 代表的な仕事
 
-### Stay Inbox — 民泊ホスト向けの返信案サービス（[リポジトリ](https://github.com/YusukeMukaiyama/stay-inbox)）
+### Stay Inbox — 民泊ホスト向けの AI 返信案サービス（[リポジトリ](https://github.com/YusukeMukaiyama/stay-inbox)）
 
-Airbnb の通知メールを読み、物件情報と FAQ に基づく返信案を LINE に届けます。2026年8月に MVP を作り、10月から知人の民泊ホストの物件で本番運用しています。
+Airbnb に届くゲストの問い合わせ（日・英・中・韓）を読み取り、物件情報と FAQ をもとにした返信案を LINE に届ける LLM アプリケーションです。要件定義から設計・開発・運用まで一人で担当し、知人の民泊ホストの物件で本番運用しています。
 
-- **送信の判断は人に残す設計** — 既定は返信案だけ。返金・苦情・鍵のトラブルなどは案を作らず、ホストにすぐ知らせます。
-- **個人情報を守る** — 本文と OAuth トークンは暗号化して保存し、AI に渡す前に氏名・連絡先などを置き換えます。
-- **テスト 2,600 件超** — 単体・Worker 上の統合・ブラウザの3層。CI は並列化して約10分を約2分にしました。
-- Cloudflare Workers / D1 / Durable Objects / Queues / Workers AI、Gmail API・Pub/Sub、LINE Messaging API、TypeScript
+- 返金やトラブルなど、機械が答えてはいけない問い合わせは案を作らず、人の判断に回す設計
+- FAQ にない質問は、根拠のない事実を書かずに空欄で示し、ホストが確認してから返信する
+- 本文と OAuth トークンは暗号化して保存し、LLM に渡す前に氏名・連絡先などを置き換える
+- テスト 2,600 件超（単体・Worker 上の統合・ブラウザ）。CI は並列化して約10分を約2分に短縮
+- TypeScript / Cloudflare Workers・D1・Durable Objects・Queues・Workers AI / Gmail API・Pub/Sub / LINE Messaging API
 
-### 地域のお店の HP 制作 — 10件以上を制作・運用（[実績](https://ouen-hp.jp/)）
+### 業務への AI 導入・内製化支援
 
-ジム・飲食店・道場・教室・宿・企業などのサイトを、ヒアリングから公開後の改善まで担当しています。
+税理士法人などで、日々の業務に生成 AI を取り入れる支援をしています。「何から始めればいいか分からない」段階から、実際の業務で使える形にし、社内の方が Claude Code や Codex を自分たちで使いこなせるところまで伴走します。
 
-- 要件整理 → 設計 → 実装 → QA → 運用の手順を共通化し、案件をまたいで同じ品質で回しています。
-- 公開前に Lighthouse とブラウザでの表示確認を必ず通します。
-- お店の方が LINE を送るだけでお知らせを更新できる仕組みを用意し、公開後も自分たちで更新できるようにしています。
+### 地域のお店・教室・宿泊施設の HP 制作と運用（[実績](https://ouen-hp.jp/)）
+
+ジム・飲食店・道場・教室・宿・企業など10件以上のサイトを、要件整理から公開後の運用まで担当しています。
+
+- 要件整理 → 設計 → 実装 → QA → 運用の手順を共通化し、公開前に Lighthouse とブラウザでの表示確認を通す
+- お店の方が LINE を送るだけでお知らせを更新できる仕組みを用意
 - Astro / Cloudflare Pages・Workers
 
-### 身のまわりの定型作業の自動化
+### 業務の自動化
 
-料金明細の取得・空き枠の監視・定期レポートの作成などを、LINE Messaging API / Python / Google Apps Script で定期実行し、日々の運用に使っています。
-
-## 本業で大事にしていること
-
-Ruby on Rails で API と大量データの定期処理を設計・実装しています。
-
-- **fail-fast** — 不正な入力や設定漏れを握り潰さず、その場で落として原因をすぐ特定できるようにする
-- **データ量が増えても耐える** — 全件をメモリに載せず流して処理する
-- **責務を分けてテストする** — 取得・変換・出力を分け、それぞれ単体で確かめられる形に保つ
+- **Web サイト更新通知** — 指定した Web サイトの更新を自動で検知し、メールや LINE で通知
+- **定型作業の自動化** — 料金明細の取得・空き枠の監視・定期レポートの作成などを、Python / Google Apps Script / LINE Messaging API で定期実行
 
 ## 技術
 
 | 領域 | 主に使うもの |
 | --- | --- |
-| 言語 | Ruby / TypeScript / Python |
-| バックエンド | Ruby on Rails, RSpec |
-| インフラ | Cloudflare (Workers / D1 / Durable Objects / Queues / Workers AI), AWS（Certified Cloud Practitioner）, Supabase |
-| フロントエンド | Astro |
+| 言語 | Ruby / Python / TypeScript / JavaScript / HTML / CSS |
+| フレームワーク | Ruby on Rails, Django, Astro |
+| 生成 AI | Claude（API・Claude Code）, Codex, Workers AI |
+| インフラ | Cloudflare (Workers / D1 / Durable Objects / Queues / Pages)<br>AWS (ECS / Fargate / ECR / EC2 / RDS / ALB / VPC / S3 / IAM / CloudWatch / Route 53 / Lambda / Secrets Manager) |
+| IaC | Terraform, AWS CDK |
 | テスト・CI | RSpec, Vitest, Playwright, GitHub Actions |
-| その他 | Docker, Google Apps Script, LINE Messaging API |
+
+## 資格
+
+- 応用情報技術者（2025年4月）
+- 基本情報技術者（2024年10月）
+- AWS Certified Cloud Practitioner（2025年6月）
 
 ## 連絡先
 
