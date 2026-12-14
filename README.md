@@ -19,7 +19,7 @@ Ruby / Ruby on Rails でのサーバーサイド開発が主戦場です。API �
 
 ## クラウド / AWS
 
-AWS 認定資格の取得に向けて、ハンズオン中心で体系的に学習しています（SAA-C03 → DVA → SAP-C02 → DOP の順に取得予定）。
+AWS Certified Cloud Practitioner を取得済みで、上位資格の取得に向けて、ハンズオン中心で体系的に学習しています（SAA-C03 → DVA → SAP-C02 → DOP の順に取得予定）。
 
 手を動かして学んでいる範囲:
 
