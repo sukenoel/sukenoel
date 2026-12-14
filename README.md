@@ -1,4 +1,4 @@
-# Yusuke Mukaiyama
+# sukem
 
 Web エンジニア / AI エンジニアです。Ruby on Rails・Django で実務2年。
 Web アプリケーションの要件定義から設計・開発・運用までを担当し、Claude などの生成 AI を業務やアプリケーションに組み込んでいます。
@@ -12,7 +12,7 @@ Web アプリケーションの要件定義から設計・開発・運用まで�
 
 ## 代表的な仕事
 
-### Stay Inbox — 民泊ホスト向けの AI 返信案サービス（[リポジトリ](https://github.com/YusukeMukaiyama/stay-inbox)）
+### Stay Inbox — 民泊ホスト向けの AI 返信案サービス（[リポジトリ](https://github.com/sukenoel/stay-inbox)）
 
 Airbnb に届くゲストの問い合わせ（日・英・中・韓）を読み取り、物件情報と FAQ をもとにした返信案を LINE に届ける LLM アプリケーションです。要件定義から設計・開発・運用まで一人で担当し、知人の民泊ホストの物件で本番運用しています。
 
