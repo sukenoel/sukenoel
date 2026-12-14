@@ -1,52 +1,63 @@
 # Yusuke Mukaiyama
 
-バックエンドエンジニアとして、Web サービスのサーバーサイド開発に携わっています。
-あわせて、クラウド基盤（AWS）の設計力を体系的に積み上げているところです。
+Ruby / Rails のバックエンドエンジニアです。
+課題の整理から設計・テスト・本番運用まで、自分で持って最後まで回します。
 
-「動けばいい」で止めず、壊れ方まで設計することを大事にしています。
+「動けばいい」で止めず、**壊れたときにどうなるか**まで決めてから出すのが信条です。
 
 ---
 
-## バックエンド
+## 一緒に働くと、こんな人です
 
-Ruby / Ruby on Rails でのサーバーサイド開発が主戦場です。API と、大量のデータを扱う定期実行処理の設計・実装を経験しています。
+- **本番で使われるところまで持っていく** — 作って終わりにせず、実際の利用者がいる状態で運用し、出てきた課題を直し続けます。
+- **事故を起こさない側に倒す** — 判断に迷う処理は、自動で進めずに人の確認へ回す設計にします。危ない操作は既定でオフにし、条件がすべて揃ったときだけ開けます。
+- **テストと CI で品質を説明する** — 「たぶん大丈夫」ではなく、テストの件数と CI の結果で示します。遅い CI は並列化して待ち時間を削ります。
+- **使う人の業務から考える** — 技術者ではないお店の方や民泊ホストと直接話し、困りごとを仕様に落としてきました。
+- **AI を道具として使いこなす** — Claude Code や Codex で開発を速めつつ、手順書とテストの関門で品質を一定に保ちます。
 
-設計で意識していること:
+## 代表的な仕事
 
-- **fail-fast なエラー設計** — 不正な入力や設定不足を握り潰さず、異常はその場で落として原因を特定できる状態にする
-- **メモリ効率を意識したデータ処理** — 全件をメモリに載せず遅延評価で流し、データ量の増加に耐える構造にする
-- **レイヤ分離とテスト** — 取得・変換・出力の責務を分け、各層を単体で検証できる形に保つ
+### Stay Inbox — 民泊ホスト向けの返信案サービス（[リポジトリ](https://github.com/YusukeMukaiyama/stay-inbox)）
 
-## クラウド / AWS
+Airbnb の通知メールを読み、物件情報と FAQ に基づく返信案を LINE に届けます。2026年8月に MVP を作り、10月から知人の民泊ホストの物件で本番運用しています。
 
-AWS Certified Cloud Practitioner を取得済みで、上位資格の取得に向けて、ハンズオン中心で体系的に学習しています（SAA-C03 → DVA → SAP-C02 → DOP の順に取得予定）。
+- **送信の判断は人に残す設計** — 既定は返信案だけ。返金・苦情・鍵のトラブルなどは案を作らず、ホストにすぐ知らせます。
+- **個人情報を守る** — 本文と OAuth トークンは暗号化して保存し、AI に渡す前に氏名・連絡先などを置き換えます。
+- **テスト 2,600 件超** — 単体・Worker 上の統合・ブラウザの3層。CI は並列化して約10分を約2分にしました。
+- Cloudflare Workers / D1 / Durable Objects / Queues / Workers AI、Gmail API・Pub/Sub、LINE Messaging API、TypeScript
 
-手を動かして学んでいる範囲:
+### 地域のお店の HP 制作 — 10件以上を制作・運用（[実績](https://ouen-hp.jp/)）
 
-- **ネットワーク** — VPC / サブネット設計、セキュリティグループと NACL、NAT Gateway、VPC エンドポイント
-- **可用性・回復性** — マルチ AZ 構成、ELB + Auto Scaling、RDS のフェイルオーバー、バックアップとリストア設計
-- **サーバーレス** — Lambda / API Gateway / DynamoDB / S3 / EventBridge
-- **セキュリティ** — IAM のポリシー設計と最小権限、KMS による暗号化、Secrets Manager
-- **IaC・コスト最適化** — CloudFormation によるスタック管理、ストレージクラスと料金体系を踏まえた構成選択
+ジム・飲食店・道場・教室・宿・企業などのサイトを、ヒアリングから公開後の改善まで担当しています。
 
-## 技術スタック
+- 要件整理 → 設計 → 実装 → QA → 運用の手順を共通化し、案件をまたいで同じ品質で回しています。
+- 公開前に Lighthouse とブラウザでの表示確認を必ず通します。
+- お店の方が LINE を送るだけでお知らせを更新できる仕組みを用意し、公開後も自分たちで更新できるようにしています。
+- Astro / Cloudflare Pages・Workers
+
+### 身のまわりの定型作業の自動化
+
+料金明細の取得・空き枠の監視・定期レポートの作成などを、LINE Messaging API / Python / Google Apps Script で定期実行し、日々の運用に使っています。
+
+## 本業で大事にしていること
+
+Ruby on Rails で API と大量データの定期処理を設計・実装しています。
+
+- **fail-fast** — 不正な入力や設定漏れを握り潰さず、その場で落として原因をすぐ特定できるようにする
+- **データ量が増えても耐える** — 全件をメモリに載せず流して処理する
+- **責務を分けてテストする** — 取得・変換・出力を分け、それぞれ単体で確かめられる形に保つ
+
+## 技術
 
 | 領域 | 主に使うもの |
 | --- | --- |
 | 言語 | Ruby / TypeScript / Python |
 | バックエンド | Ruby on Rails, RSpec |
-| クラウド | AWS（学習中）, Cloudflare (Workers / Workers AI / D1 / R2 / Queues / Durable Objects), Supabase |
+| インフラ | Cloudflare (Workers / D1 / Durable Objects / Queues / Workers AI), AWS（Certified Cloud Practitioner）, Supabase |
 | フロントエンド | Astro |
-| その他 | Git / GitHub Actions, Docker, Google Apps Script |
+| テスト・CI | RSpec, Vitest, Playwright, GitHub Actions |
+| その他 | Docker, Google Apps Script, LINE Messaging API |
 
-## 個人開発
+## 連絡先
 
-身のまわりの定型作業を自動化するツールと、Web サイトを個人でつくって運用しています。
-
-- **自動化** — LINE Messaging API / Python / Google Apps Script で、料金明細の取得・空き枠監視・レポート生成などを定期実行の形で運用中
-- **民泊ホスト向けの返信案サービス** — Airbnb の通知メールから、物件情報と FAQ に基づく返信案を LINE に届ける仕組みを、Gmail Push / Pub/Sub / Cloudflare Workers AI で構築し、知人の物件で本番運用中。送信の判断は人に残す設計です（[stay-inbox](https://github.com/YusukeMukaiyama/stay-inbox)）
-- **Web サイト制作** — Astro + Cloudflare で [ouen-hp.jp](https://ouen-hp.jp/) ほか複数のサイトを公開・運用。本番反映前に Lighthouse とビジュアル回帰テストを自動で通す仕組みを整備し、案件をまたいで同じ品質基準で回しています
-
-## お問い合わせ
-
-[ouen-hp.jp](https://ouen-hp.jp/)
+お仕事のご相談は [ouen-hp.jp](https://ouen-hp.jp/) からどうぞ。
